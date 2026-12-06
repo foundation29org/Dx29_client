@@ -522,7 +522,6 @@
                         <timeline *ngIf="startTimeline" [disease]="actualInfoOneDisease"
                           [listSymptoms]="listSymptomsCheckedTimeline" (backEvent)="endTimeLineFunction()"
                           (exportParamsEvent)="getParamsTimeLine($event)" (addSymptomsEvent)="addSymptomsEvent($event)"
-                          (finishEvent)="checkDonnorState(contentInfoAttention);"
                           (openModalSymptomInfo)="showMoreInfoAndNotesSymptomPopup($event, contentInfoAndNotesSymptom)"
                           (openModalSaveTimeLine)="openSaveTimeLine(contentSaveTimeline)"></timeline>
                       </span>
@@ -1075,7 +1074,6 @@
                                 [listSymptoms]="listSymptomsCheckedTimeline" (backEvent)="endTimeLineFunction()"
                                 (exportParamsEvent)="getParamsTimeLine($event)"
                                 (addSymptomsEvent)="addSymptomsEvent($event)"
-                                (finishEvent)="checkDonnorState(contentInfoAttention);"
                                 (openModalSymptomInfo)="showMoreInfoAndNotesSymptomPopup($event, contentInfoAndNotesSymptom)"
                                 (openModalSaveTimeLine)="openSaveTimeLine(contentSaveTimeline)"></timeline>
                             </span>
@@ -1352,91 +1350,6 @@
         {{'symptomssection.No synonyms' | translate }}
       </span>
     </div>-->
-  </div>
-</ng-template>
-
-<ng-template #contentInfoAttention let-c="close" let-d="dismiss" appendTo="body">
-  <div class="modal-body content-wrapper p-2 center-elements mb-3">
-    <div class="p-2">
-      <button type="button" class="close" aria-label="Close" (click)="letsGo()">
-        <span aria-hidden="true">&times;</span>
-      </button>
-      <h4 class="align-self-center mb-0"><strong>{{'land.diagnosed.DonorData.t1' | translate }} </strong></h4>
-    </div>
-    <div>
-      <div class="offset-xl-2 col-xl-8 offset-md-1 col-md-10 pt-2">
-        <div class="row">
-          <div class="mt-2 col-md-12">
-            <p>
-              {{'land.diagnosed.DonorData.p1' | translate }}
-            </p>
-            <p>
-              {{'land.diagnosed.DonorData.p2' | translate }}
-            </p>
-            <p>
-              {{'land.diagnosed.DonorData.p3' | translate }}
-            </p>
-            <p>
-              {{'land.diagnosed.DonorData.p4' | translate }}
-            </p>
-          </div>
-          <form class="form mt-2 col-md-12" #f="ngForm">
-            <div class="">
-              <input class="col-md-12 form-control" type="email" id="Email" name="Email"
-                placeholder="{{'generics.Email' | translate }}" ngModel required #Email="ngModel" email name="Email"
-                [(ngModel)]="email">
-              <small class="pr-0 pl-0 col-md-6 text-left form-text danger"
-                *ngIf="!Email.valid && showErrorForm">{{'generics.entervalidemail' | translate }}</small>
-            </div>
-            <div *ngIf="!sending" class="center-elements ml-2 mt-2">
-              <div *ngIf="f.valid;then formValid else formError"></div>
-              <ng-template #formValid><button class="btn btn-outline-primary mb-0"
-                  (click)="sendSymtomsChecked(contentInfoSendSymptoms);lauchEvent('Diagnosed - Submit Revolution');">
-                  {{'support.Send' | translate }}</button></ng-template>
-              <ng-template #formError><button class="btn btn-outline-primary mb-0" type="button"
-                  (click)="submitInvalidForm()"> {{'support.Send' | translate }}</button></ng-template>
-              <span class="d-block font-small-3 pb-2 info" style="cursor: pointer;"
-                (click)="letsGo();">{{'land.diagnosed.symptoms.btn2' | translate }}</span>
-            </div>
-            <div class="form-actions" *ngIf="sending">
-              <span><i class="fa fa-spinner fa-spin fa-3x fa-fw pink"></i></span>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-</ng-template>
-
-<ng-template #contentInfoSendSymptoms let-c="close" let-d="dismiss" appendTo="body">
-  <div class="modal-body content-wrapper p-2 border">
-    <div class="p-2">
-      <button type="button" class="close" aria-label="Close" (click)="closeInfoSendSymptoms()">
-        <span aria-hidden="true">&times;</span>
-      </button>
-      <h4 class="align-self-center mb-0"><strong>{{'land.diagnosed.DonorData.title' | translate }}</strong></h4>
-    </div>
-    <div class="row">
-      <div class="col-md-5">
-        <img class="col mt-1" style="max-width: 300px;" src='assets/img/home/kid.jpg' />
-      </div>
-      <div class="col-md-7 align-self-center">
-        <span class="text-left">
-          <p>
-            {{'land.diagnosed.DonorData.p1' | translate }}
-          </p>
-          <p>
-            {{'land.diagnosed.DonorData.p2' | translate }}
-          </p>
-          <p>
-            {{'land.diagnosed.DonorData.p3' | translate }}
-          </p>
-        </span>
-      </div>
-    </div>
-    <div class="p-2">
-      <p [innerHTML]="'land.contactSupportMsg' | translate"></p>
-    </div>
   </div>
 </ng-template>
 

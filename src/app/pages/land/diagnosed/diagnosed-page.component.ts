@@ -818,18 +818,6 @@ export class DiagnosedPageComponent implements OnInit, OnDestroy, AfterViewInit 
                 }));
     }
     
-    showAttentionPanel(contentInfoAttention){
-        console.log(this.listSymptomsCheckedTimeline.length)
-        if(this.listSymptomsCheckedTimeline.length>0) {
-            let ngbModalOptions: NgbModalOptions = {
-                backdrop: 'static',
-                keyboard: false,
-                windowClass: 'ModalClass-sm'// xl, lg, sm
-            };
-            this.modalReference2 = this.modalService.open(contentInfoAttention, ngbModalOptions);
-        }
-    }
-
     cleanxrefs() {
         if (this.infoOneDisease.xrefs != undefined) {
             if (this.infoOneDisease.xrefs.length == 0) {
@@ -985,74 +973,6 @@ export class DiagnosedPageComponent implements OnInit, OnDestroy, AfterViewInit 
         if(this.modalReference5!=undefined){
             this.modalReference5.close();
             this.modalReference5=undefined;
-        }
-    }
-
-    sendSymtomsChecked() {
-        if (this.numberOfSymtomsChecked == 0) {
-            Swal.fire('', this.translate.instant("land.diagnosed.symptoms.error1"), "error");
-        } else {
-            this.sending = true;
-            var listChecked = {};
-            for (var i = 0; i < this.infoOneDisease.symptoms.length; i++) {
-                if (this.infoOneDisease.symptoms[i].checked) {
-                    if(listChecked[this.infoOneDisease.symptoms[i].id]==undefined){
-                        listChecked[this.infoOneDisease.symptoms[i].id]={}
-                    }
-                    if(this.infoOneDisease.symptoms[i].onsetdate==undefined){
-                        this.infoOneDisease.symptoms[i].onsetdate=null
-                    }
-                    if(this.infoOneDisease.symptoms[i].finishdate==undefined){
-                        this.infoOneDisease.symptoms[i].finishdate=null
-                    }
-                    if(this.infoOneDisease.symptoms[i].isCurrentSymptom==undefined){
-                        this.infoOneDisease.symptoms[i].isCurrentSymptom=null
-                    }
-                    if(this.infoOneDisease.symptoms[i].notes==undefined){
-                        this.infoOneDisease.symptoms[i].notes=null
-                    }
-                    listChecked[this.infoOneDisease.symptoms[i].id]={"onsetdate":this.infoOneDisease.symptoms[i].onsetdate,"finishdate":this.infoOneDisease.symptoms[i].finishdate,"isCurrentSymptom":this.infoOneDisease.symptoms[i].isCurrentSymptom,"notes":this.infoOneDisease.symptoms[i].notes}
-                }
-            }
-            var infoChecked = { idClient: this.myuuid, diseaseId: this.actualInfoOneDisease.id, xrefs: this.infoOneDisease.xrefs, symptoms: listChecked, email: this.email};
-            this.subscription.add(this.apiDx29ServerService.chekedSymptomsOpenDx29(infoChecked)
-            .subscribe((res: any) => {
-                    var info = { email: this.email, lang: this.lang};
-                    this.subscription.add(this.apiDx29ServerService.sendEmailRevolution(info)
-                        .subscribe((res: any) => {
-                            this.sending = false;
-                            this.donnorSet = true;
-                            Swal.fire({
-                                icon: 'success',
-                                html: this.translate.instant("land.diagnosed.DonorData.msgform"),
-                                showCancelButton: false,
-                                showConfirmButton: false,
-                                allowOutsideClick: false
-                            })
-                            setTimeout(function () {
-                                Swal.close();
-                                //window.location.href = 'https://foundation29.org/';
-                            }, 2000);
-                            this.email = '';
-                            if (this.modalReference2 != undefined) {
-                                this.modalReference2.close();
-                                this.modalReference2 = undefined;
-                            }
-                            this.lauchEvent('Diagnosed - Send Symptoms');
-                            document.getElementById('step1').scrollIntoView(true);
-                            this.curatedLists.push({ id: this.actualInfoOneDisease.id });
-                            this.dontShowIntro = true;
-                            this.sending = false;
-                        }, (err) => {
-                            console.log(err);
-                            this.sending = false;
-                            this.toastr.error('', this.translate.instant("generics.error try again"));
-                    }));
-            }, (err) => {
-                console.log(err);
-                this.sending = false;
-                this.toastr.error('', this.translate.instant("generics.error try again"));
-            }));
         }
     }
 
@@ -1337,15 +1257,6 @@ export class DiagnosedPageComponent implements OnInit, OnDestroy, AfterViewInit 
         }
     }
 
-
-    checkDonnorState(contentInfoAttention){
-        if(!this.donnorSet){
-            //this.modalReference2 = this.modalService.open(contentInfoAttention, ngbModalOptions);
-        }
-        else{
-            this.sendSymtomsChecked();
-        }
-    }
 
     openSaveTimeLine(contentSaveTimeline){
         //this.registerToDx29V2Timeline();

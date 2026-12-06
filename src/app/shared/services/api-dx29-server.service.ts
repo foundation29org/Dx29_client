@@ -39,10 +39,6 @@ export class ApiDx29ServerService {
       return this.http.post(environment.api + '/api/sendEmailRevolution', info);
     }
 
-    chekedSymptomsOpenDx29(info) {
-      return this.http.post(environment.api + '/api/chekedSymptomsOpenDx29', info);
-    }
-
     searchwiki(info) {
       return this.http.post(environment.api + '/api/wiki', info);
     }
