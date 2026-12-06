@@ -561,16 +561,10 @@ export class DiagnosedPageComponent implements OnInit, OnDestroy, AfterViewInit 
             "Symptoms": listSymptoms
         }
         if (this.listSymptomsCheckedTimeline.length > 0) {
-            this.subscription.add(this.apiDx29ServerService.createblobOpenDx29(info)
-                .subscribe((res: any) => {
-                    sessionStorage.removeItem('symptoms');
-                    sessionStorage.removeItem('uuid');
-                    if (res.message == 'Done') {
-                        window.location.href = environment.urlDxv2 + "/Identity/Account/Register?opendata=" + res.token;
-                    } else {
-                        window.location.href = environment.urlDxv2 + "/Identity/Account/Register";
-                    }
-                }));
+            // Ya no se guardan los sintomas en el servidor: se pasa al registro y se vuelven a introducir al entrar.
+            sessionStorage.removeItem('symptoms');
+            sessionStorage.removeItem('uuid');
+            window.location.href = environment.urlDxv2 + "/Identity/Account/Register";
         } else {
             window.location.href = environment.urlDxv2 + "/Identity/Account/Register";
         }
