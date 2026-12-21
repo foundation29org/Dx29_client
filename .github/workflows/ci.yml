@@ -20,3 +20,5 @@ jobs:
     with:
       node-version: '22'
       copy-env-samples: true
+      # Temporary: ngx-toastr does not declare Angular 22 as a peer yet.
+      legacy-peer-deps: true
