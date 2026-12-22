@@ -1,9 +1,12 @@
+import { Environment } from './environment.model';
 
-    export const environment = {
-    production: true,
-    api: undefined,  //Server URL: 'http://<direction>:<port>'
-    ncrService:undefined, // NCR service URL
-    f29bio:undefined, // f29Bio sevice URL 
-    hotjarSiteId:undefined, // Horjar ID
-    urlDxv2:undefined // url dx29 v2 
-    };
+// Sample only: copy it without .sample and fill in real values. Never commit secrets here.
+export const environment: Environment = {
+  production: true,
+  api: undefined,  // Server URL: 'http://<direction>:<port>'
+  ncrService: undefined,  // NCR service URL
+  f29bio: undefined,  // f29Bio service URL
+  hotjarSiteId: undefined,  // Hotjar ID
+  urlDxv2: undefined,  // Dx29 v2 URL
+  tokenTest: undefined,  // Token used by test/demo logins
+};
