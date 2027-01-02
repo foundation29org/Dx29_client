@@ -2007,8 +2007,10 @@ export class DiagnosedPageComponent implements OnInit, OnDestroy, AfterViewInit 
     }
 
     getPlainInfoDiseasesEmail() {
-        var value = this.actualInfoOneDisease.id.split(':');
-        var resCopy = this.actualInfoOneDisease.name + " - " + '<a href="https://www.orpha.net/consor/cgi-bin/OC_Exp.php?Expert='+value[1]+'&lng='+this.lang+'">'+this.actualInfoOneDisease.id+'</a>';
+        // The name and the id can come from the address of the page
+        const escapeHtml = (text) => String(text ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+        const id = String(this.actualInfoOneDisease.id ?? '');
+        var resCopy = escapeHtml(this.actualInfoOneDisease.name) + " - " + '<a href="https://www.orpha.net/consor/cgi-bin/OC_Exp.php?Expert='+encodeURIComponent(id.split(':')[1] ?? '')+'&lng='+encodeURIComponent(this.lang)+'">'+escapeHtml(id)+'</a>';
         return resCopy;
     }
 
