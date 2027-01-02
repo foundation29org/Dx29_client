@@ -54,6 +54,20 @@
       z-index: 1;
     }
   </style>
+  <script>
+    // Shared links carry the disease. It is kept for the page and removed from the address
+    // before Hotjar, Google Ads and Google Analytics load, so they never see it.
+    (function () {
+      var local = location.hostname == "localhost" || location.hostname == "127.0.0.1";
+      var params = new URLSearchParams(location.search);
+      if (!params.has('id') || (location.protocol != 'https:' && !local)) return;
+      window.sharedDiseaseId = params.get('id');
+      params.delete('id');
+      params.delete('name');
+      var rest = params.toString();
+      history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+    })();
+  </script>
   <script async type="text/javascript">
     var isApp = document.URL.indexOf( 'http://' ) === -1 && document.URL.indexOf( 'https://' ) === -1 && location.hostname != "localhost" && location.hostname != "127.0.0.1";
     if (!isApp){
