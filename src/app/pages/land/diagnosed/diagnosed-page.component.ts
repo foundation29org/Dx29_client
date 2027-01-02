@@ -221,10 +221,13 @@ export class DiagnosedPageComponent implements OnInit, OnDestroy, AfterViewInit 
 
     testParams(){
 
-        var param = this.router.parseUrl(this.router.url).queryParams;
-        if (param.id && param.name) {
-            this.actualInfoOneDisease.id = param.id;
-            this.actualInfoOneDisease.name = param.name;
+        // index.html takes the id out of the address. The name is never read from the link:
+        // anyone could write a different disease in it.
+        const sharedId = (window as any).sharedDiseaseId;
+        delete (window as any).sharedDiseaseId;
+        if (/^[A-Za-z]+:\d+$/.test(sharedId ?? '')) {
+            this.actualInfoOneDisease.id = sharedId;
+            this.actualInfoOneDisease.name = sharedId;
             this.loadingOneDisease.set(true);
             this.getInfoOneDisease();
         }
@@ -233,7 +236,7 @@ export class DiagnosedPageComponent implements OnInit, OnDestroy, AfterViewInit 
     }
 
     shareUrl(){
-        this.clipboard.copy(environment.api+this.router.url.split('?')[0] +'?id='+this.actualInfoOneDisease.id+'&name='+this.actualInfoOneDisease.name);
+        this.clipboard.copy(environment.api+this.router.url.split('?')[0] +'?id='+encodeURIComponent(this.actualInfoOneDisease.id));
         this.toastr.success(this.translate.instant('land.URL copied to clipboard'));
     }
 
@@ -312,7 +315,8 @@ export class DiagnosedPageComponent implements OnInit, OnDestroy, AfterViewInit 
                 gtag('event', subCategory, { 'myuuid': sessionStorage.getItem('uuid'), 'event_label': secs });
             }
         }else if(category == "Sponsor"){
-            var subcate = 'Diagnosed - Sponsor - '+this.actualInfoOneDisease.id;
+            // Never the disease: it goes to Google Analytics
+            var subcate = 'Diagnosed - Sponsor';
             this.eventList.push({ name: subcate });
             gtag('event', subcate, { 'myuuid': sessionStorage.getItem('uuid'), 'event_label': secs });
         }
@@ -708,7 +712,7 @@ export class DiagnosedPageComponent implements OnInit, OnDestroy, AfterViewInit 
     }
 
     getInfoOneDisease() {
-        var nameEvent = 'Diagnosed - Select Disease - '+ this.actualInfoOneDisease.id;
+        var nameEvent = 'Diagnosed - Select Disease';
         this.lauchEvent(nameEvent);
         this.currentStepTimeLine = this.stepsTimeLine[0];
         this.symptomsCopy = [];
@@ -727,7 +731,9 @@ export class DiagnosedPageComponent implements OnInit, OnDestroy, AfterViewInit 
                         .subscribe((res1: any) => {
                             this.infoOneDisease = res1[this.actualInfoOneDisease.id];
                             if(this.infoOneDisease!=undefined){
-                                
+                                if (this.infoOneDisease.name) {
+                                    this.actualInfoOneDisease.name = this.infoOneDisease.name.split('.')[0];
+                                }
                                 this.cleanxrefs();
                                 if (this.lang == 'es') {
                                     this.loadNameDiseasesEn(this.actualInfoOneDisease.id);

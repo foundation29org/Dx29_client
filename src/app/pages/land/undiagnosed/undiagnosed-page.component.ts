@@ -298,7 +298,8 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy, AfterViewIni
                 gtag('event', subCategory, { 'myuuid': sessionStorage.getItem('uuid'), 'event_label': secs });
             }
         }else if(category == "Sponsor"){
-            var subcate = 'Undiagnosed - Sponsor - '+this.topRelatedConditions[this.selectedInfoDiseaseIndex].id;
+            // Never the disease: it goes to Google Analytics
+            var subcate = 'Undiagnosed - Sponsor';
             this.eventList.push({ name: subcate });
             gtag('event', subcate, { 'myuuid': sessionStorage.getItem('uuid'), 'event_label': secs });
         }
@@ -1250,7 +1251,7 @@ export class UndiagnosedPageComponent implements OnInit, OnDestroy, AfterViewIni
     showMoreInfoDiseasePopup(diseaseIndex, contentInfoDisease) {
         
         this.selectedInfoDiseaseIndex = diseaseIndex;
-        var nameEvent = 'Undiagnosed - Select Disease - '+this.topRelatedConditions[this.selectedInfoDiseaseIndex].id;
+        var nameEvent = 'Undiagnosed - Select Disease';
         this.lauchEvent(nameEvent);
         if (this.topRelatedConditions[this.selectedInfoDiseaseIndex].loaded) {
             let ngbModalOptions: NgbModalOptions = {
